@@ -16,7 +16,7 @@ make build-win
 | -l  | Путь к файлу логов  | Отключено | somefolder/app.log |
 | -t  | Таймаут операции (сек)  | 30 | -t 20 |
 | -w  | Количество воркеров  | 1 | -w 5 |
-## Примеры использования
+### Примеры использования
 ./mod-updater -l app.log -t 5 -w 10 https://github.com/Oceanic-Oracle/go-mod-updater
 ## Тесты
 Тесты находятся располагаются [тут](internal/infra/checker/checker_test.go) и [тут](internal/infra/git/git_test.go) \
