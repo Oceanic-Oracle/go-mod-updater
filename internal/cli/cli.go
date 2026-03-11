@@ -37,6 +37,16 @@ func (c *CLI) Start(args []string) error {
 	timeout := fs.Int("t", 30, "Timeout in seconds")
 	workers := fs.Int("w", 1, "Number of parallel workers per module")
 
+	if *workers < 1 {
+		_, _ = fmt.Fprint(c.out, "the number of workers must be greater than 0\n")
+		return ErrNumWork
+	}
+
+	if *timeout < 1 {
+		_, _ = fmt.Fprint(c.out, "timeout must be greater than 0\n")
+		return ErrTimeout
+	}
+
 	fs.Usage = func() {
 		_, _ = fmt.Fprintf(c.out, "Usage: mod-updater [flags] <github-url>\n")
 		_, _ = fmt.Fprintf(c.out, "\nFlags:\n")
